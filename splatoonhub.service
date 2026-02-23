@@ -1,0 +1,21 @@
+[Unit]
+Description=SplatoonHub Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/SplatoonHub
+ExecStart=/home/pi/SplatoonHub/venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=splatoonhub
+
+# Environment file (copy .env.example → .env and fill in values)
+EnvironmentFile=/home/pi/SplatoonHub/.env
+
+[Install]
+WantedBy=multi-user.target
